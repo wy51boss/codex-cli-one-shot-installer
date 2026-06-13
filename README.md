@@ -1,31 +1,39 @@
 # Codex CLI One-Shot Installer
 
-Install Node.js, install Codex CLI, generate `~/.codex/config.toml`, generate `~/.codex/auth.json`, and start `codex`.
+This repository provides three things:
+
+- Install Node.js as the runtime foundation.
+- Install Codex CLI with npm.
+- Generate `~/.codex/config.toml` and `~/.codex/auth.json` from a user-provided API base URL and API key, then start `codex`.
+
+The scripts also try to install `ccswitch` when the user selects `deepseek`, `openai-compatible`, `compatible`, `custom`, or `other` as the provider kind.
 
 ## Linux, macOS, WSL
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/codex-cli-one-shot-installer/main/install-codex.sh | bash
+curl -fsSL https://raw.githubusercontent.com/wy51boss/codex-cli-one-shot-installer/main/install-codex.sh | bash
 ```
 
 ## Windows PowerShell
 
 ```powershell
-powershell -ExecutionPolicy Bypass -NoProfile -Command "iwr https://raw.githubusercontent.com/YOUR_GITHUB_USER/codex-cli-one-shot-installer/main/install-codex.ps1 -UseBasicParsing | iex"
+powershell -ExecutionPolicy Bypass -NoProfile -Command "iwr https://raw.githubusercontent.com/wy51boss/codex-cli-one-shot-installer/main/install-codex.ps1 -UseBasicParsing | iex"
 ```
 
-## What It Asks
+## Interactive Inputs
 
-- `Provider kind`: `openai`, `deepseek`, `openai-compatible`, `custom`, or `other`.
+The installer prompts for:
+
+- `Provider kind`: defaults to `openai`; use `deepseek` or `openai-compatible` for compatibility providers.
 - `model_provider`: defaults to `codex`.
 - `Provider display name`: defaults to `OpenAI`.
-- `Base URL`: written to `base_url`.
+- `Base URL`: defaults to `https://api.openai.com/v1`.
 - `Model`: defaults to `gpt-5.5`.
 - `Review model`: defaults to the model value.
 - `Reasoning effort`: defaults to `xhigh`.
-- `API key`: written to `auth.json`; input is hidden.
+- `API key`: hidden input, written to `auth.json`.
 
-When `Provider kind` is `deepseek`, `openai-compatible`, `compatible`, `custom`, or `other`, the installer also tries to install `ccswitch`.
+Existing `config.toml` and `auth.json` are backed up with timestamped `.bak.*` suffixes before being overwritten.
 
 ## Generated config.toml
 
@@ -47,5 +55,3 @@ requires_openai_auth = true
 [features]
 goals = true
 ```
-
-Existing `config.toml` and `auth.json` are backed up with timestamped `.bak.*` suffixes before being overwritten.
